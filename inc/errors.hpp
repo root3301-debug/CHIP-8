@@ -4,7 +4,7 @@
 
 class stack_overflow : public std::exception
 {
-    virtual const char* what() const noexcept = 0 ;
+    virtual const char* what() const noexcept override = 0 ;
 };
 
 class overflow_error : public stack_overflow

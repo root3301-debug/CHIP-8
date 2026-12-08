@@ -14,6 +14,8 @@ add_executable(${PROJECT_NAME}
 	inc/memory.hpp
 	inc/cpu.hpp
 	inc/errors.hpp
+	inc/display.hpp
+	inc/instruction.hpp
 
 	gui/window.hpp
 	core/memory.cpp

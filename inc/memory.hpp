@@ -59,5 +59,8 @@ class memory
 public:
     memory() = default;
     ~memory() = default;
+
+    RAM& getRAM() noexcept;
+    Stack& getStack() noexcept;
 };
 

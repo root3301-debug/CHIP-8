@@ -8,6 +8,9 @@ class chip8
     memory mem;
     CPU cpu;
 
+    std::uint8_t DT; // Delay Timer
+    std::uint8_t ST; // Sound Timer
+
 public:
 
     chip8() = default;
