@@ -1,12 +1,18 @@
-#include <array>
-#include <cstdint>
+#pragma once
+
+#include "memory.hpp"
+#include "cpu.hpp"
 
 class chip8
 {
-    std::array<std::uint8_t , 4096> mem = {};
-    std::array<std::uint8_t , 16> regs = {};
-    // V0 - VF
+    memory& mem;
+    CPU& cpu;
 
-    std::uint16_t PC = 0x200;   // IP - instruction pointer
-    std::uint16_t I = 0;        // address register
+public:
+
+    chip8() = default;
+    ~chip8() = default;
+
+    bool loadROM(std::string const&);
 };
+

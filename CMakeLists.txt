@@ -6,4 +6,19 @@ set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
-add_executable(CHIP8 main.cpp)
+
+
+add_executable(${PROJECT_NAME} 
+	main.cpp
+	inc/chip8.hpp
+	inc/memory.hpp
+	inc/cpu.hpp
+	inc/errors.hpp
+
+	gui/window.hpp
+	core/memory.cpp
+	core/cpu.cpp
+)
+target_include_directories(${PROJECT_NAME} PRIVATE
+	${CMAKE_SOURCE_DIR}/inc
+)
