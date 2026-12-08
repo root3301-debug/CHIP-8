@@ -5,8 +5,8 @@
 
 class chip8
 {
-    memory& mem;
-    CPU& cpu;
+    memory mem;
+    CPU cpu;
 
 public:
 
