@@ -1,3 +1,0 @@
-C:\Qt\Tools\CMake_64\bin\cmake.exe -E rm -f CMakeFiles\CHIP-8.dir/objects.a
-C:\Qt\Tools\llvm-mingw1706_64\bin\llvm-ar.exe qc CMakeFiles\CHIP-8.dir/objects.a @CMakeFiles\CHIP-8.dir\objects1.rsp
-C:\Qt\Tools\llvm-mingw1706_64\bin\clang++.exe -g -Wl,--whole-archive CMakeFiles\CHIP-8.dir/objects.a -Wl,--no-whole-archive -o CHIP-8.exe -Wl,--out-implib,libCHIP-8.dll.a -Wl,--major-image-version,0,--minor-image-version,0 @CMakeFiles\CHIP-8.dir\linkLibs.rsp
