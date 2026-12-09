@@ -4,7 +4,7 @@
 
 class stack_overflow : public std::exception
 {
-    virtual const char* what() const noexcept override = 0 ;
+    const char* what() const noexcept override = 0 ;
 };
 
 class overflow_error : public stack_overflow
@@ -21,6 +21,16 @@ public:
 class underflow_error : public stack_overflow
 {
     const char* msg = "stack underflow\n";
+public:
+    const char* what() const noexcept override
+    {
+        return msg;
+    }
+};
+
+class unknown_opcode : public std::exception
+{
+    const char* msg = "unknown_comand";
 public:
     const char* what() const noexcept override
     {
