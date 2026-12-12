@@ -2,11 +2,13 @@
 
 #include "memory.hpp"
 #include "cpu.hpp"
+#include "display.hpp"
 
 class chip8
 {
     memory mem;
     CPU cpu;
+    display disp;
 
     std::uint8_t DT; // Delay Timer
     std::uint8_t ST; // Sound Timer
