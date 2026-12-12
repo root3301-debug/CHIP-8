@@ -9,7 +9,7 @@ void CPU::fetch(RAM& ram)
     PC += 2;
 }
 
-instruction CPU::decode(std::uint16_t opcode)
+instruction CPU::decode()
 {
     std::uint16_t const Fbyte = opcode & 0xF000;
 

@@ -30,7 +30,7 @@ public:
 
 class unknown_opcode : public std::exception
 {
-    const char* msg = "unknown_comand";
+    const char* msg = "unknown comand\n";
 public:
     const char* what() const noexcept override
     {

@@ -6,8 +6,6 @@
 #include "memory.hpp"
 #include "instruction.hpp"
 
-#define START 0x200
-
 class CPU
 {
     std::array<std::uint8_t , 16> regs = {};
@@ -18,5 +16,6 @@ class CPU
     std::uint16_t opcode ;
 public:
     void fetch(RAM&);
-    instruction decode(std::uint16_t);
+    instruction decode();
+    void execute();
 };
