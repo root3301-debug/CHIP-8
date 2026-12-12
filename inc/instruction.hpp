@@ -2,5 +2,5 @@
 
 enum class instruction
 {
-    clear, jmp , add , mov , ld_i, draw, ret, oldSYS
+    clear, jmp , add , mov , ld_i, draw, ret
 };
