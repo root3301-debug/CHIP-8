@@ -14,10 +14,10 @@ class chip8
     std::uint8_t ST; // Sound Timer
 
 public:
-
     chip8() = default;
     ~chip8() = default;
 
     bool loadROM(std::string const&);
+    void loop();
 };
 

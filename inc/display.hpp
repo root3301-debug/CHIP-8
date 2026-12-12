@@ -3,18 +3,22 @@
 #include <cstddef>
 #include <array>
 
-struct pixel
+class pixel
 {
-    bool is : 1;
+
+    bool is : 1 = false;
+public:
+    bool check() const noexcept;
+    void setIs(bool) noexcept;
+
 };
 
 class display
 {
     std::array<std::array<pixel , 64> , 32> disp = {};
 public:
+    std::array<std::array<pixel , 64> , 32>& getDisp() noexcept;
 
-    void clear() noexcept
-    {
-        disp = { false };
-    }
+    void clear() noexcept;
+    void print();
 };

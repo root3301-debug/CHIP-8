@@ -19,6 +19,8 @@ Stack::reference Stack::push_back( Stack::const_reference address )
 
     return stack[ SP++ ] = address;
 }
+
 Stack& memory::getStack() noexcept { return stack; }
+
 RAM& memory::getRAM() noexcept { return ram; }
 

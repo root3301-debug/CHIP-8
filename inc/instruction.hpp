@@ -2,5 +2,6 @@
 
 enum class instruction
 {
-    clear, jmp , add , mov , ld_i, draw, ret
+    clear, jmp , add , mov , ld_i, display, ret
 };
+

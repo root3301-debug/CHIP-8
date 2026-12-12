@@ -12,28 +12,19 @@ class overflow_error : public stack_overflow
     const char* msg = "stack overflow\n";
 
 public:
-    const char* what() const noexcept override
-    {
-        return msg;
-    }
+    virtual const char* what() const noexcept override;
 };
 
 class underflow_error : public stack_overflow
 {
     const char* msg = "stack underflow\n";
 public:
-    const char* what() const noexcept override
-    {
-        return msg;
-    }
+    virtual const char* what() const noexcept override;
 };
 
 class unknown_opcode : public std::exception
 {
     const char* msg = "unknown comand\n";
 public:
-    const char* what() const noexcept override
-    {
-        return msg;
-    }
+    virtual const char* what() const noexcept override;
 };
