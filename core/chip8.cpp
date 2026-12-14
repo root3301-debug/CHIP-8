@@ -1,7 +1,5 @@
 #include "chip8.hpp"
 
-#include <fstream>
-
 bool chip8::loadROM(std::string const& path)
 {
 
@@ -11,20 +9,21 @@ bool chip8::loadROM(std::string const& path)
     if(!file.is_open()) return false;
 
     std::streampos size = file.tellg();
+
+    if(size == -1) return false;
     if(4096 < START + size) return false;
 
-    char* buff = new char[size];
+    RAII buff(size);
+
 
     file.seekg(0, std::ios::beg );
-    file.read(buff , size);
+    file.read(buff.getBuff() , size);
     file.close();
 
     for(std::size_t i = 0 ; i < static_cast<std::size_t>(size) ; ++i)
     {
         mem.getRAM()[START + i] = buff[i];
     }
-
-    delete[] buff;
 
     return true;
 }
@@ -37,4 +36,18 @@ void chip8::loop()
         cpu.execute(cpu.decode(), disp , mem.getRAM());
     }
     disp.print();
+}
+
+RAII::RAII(std::streampos size) : buff(new char[size]) , size(size)  {}
+
+RAII::~RAII() { delete[] buff; }
+
+char* RAII::getBuff() noexcept { return buff; }
+char& RAII::operator[](std::streampos i)
+{
+    if(size > i && i >= 0)
+    {
+        return buff[i];
+    }
+    throw std::out_of_range("char& operator[] i >= size");
 }

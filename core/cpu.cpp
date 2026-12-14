@@ -78,7 +78,7 @@ void CPU::execute(instruction instr, display& screen, RAM& ram)
 
                 ++x;
             }
-            if(y == 32 - 1) break;
+            if(y == 32 - 1 ) break;
             ++y;
         }
         break;
