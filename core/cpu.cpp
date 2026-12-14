@@ -19,12 +19,12 @@ void CPU::execute(instruction instr, display& screen, RAM& ram)
         screen.clear();
         break;
     }
-    // future
-    // case instruction::ret:
-    // {
 
-    //     break;
-    // }
+    case instruction::ret:
+    {
+
+        break;
+    }
     case instruction::jmp:
     {
         PC = (opcode & 0x0FFF);
@@ -99,13 +99,26 @@ instruction CPU::decode()
         {
         case 0x00E0:
             return instruction::clear;
-        // future
-        // case 0x00EE:
-        //     return instruction::ret;
+
+        case 0x00EE:
+            return instruction::ret;
         }
+        break;
     }
     case 0x1000:
         return instruction::jmp;
+
+    case 0x2000:
+        return instruction::call;
+
+    case 0x3000:
+        return instruction::skipEQ;
+
+    case 0x4000:
+        return instruction::skipNEQ;
+
+    case 0x5000:
+        return instruction::skipREGeq;
 
     case 0x6000:
         return instruction::mov;
@@ -113,11 +126,100 @@ instruction CPU::decode()
     case 0x7000:
         return instruction::add;
 
+    case 0x8000:
+    {
+        switch( opcode & 0x000F )
+        {
+        case 0x0000:
+            return instruction::set ;
+
+        case 0x0001:
+            return instruction::binOR ;
+
+        case 0x0002:
+            return instruction::binAND ;
+
+        case 0x0003:
+            return instruction::binXOR ;
+
+        case 0x0004:
+            return instruction::addREG;
+
+        case 0x0005:
+            return instruction::sub;
+
+        case 0x0006:
+            return instruction::shiftR;
+
+        case 0x0007:
+            return instruction::subREV;
+
+        case 0x000E:
+            return instruction::shiftL;
+        }
+        break;
+    }
+
+    case 0x9000:
+        return instruction::skipREGneq;
+
     case 0xA000:
         return instruction::ld_i;
 
+    case 0xB000:
+        return instruction::jmpOFFSET;
+
+    case 0xC000:
+        return instruction::rand;
+
     case 0xD000:
         return instruction::display;
+
+    case 0xE000:
+    {
+        switch( opcode & 0xF0FF )
+        {
+        case 0xE09E:
+            return instruction::skipKEYpressed;
+
+        case 0xE0A1:
+            return instruction::skipKEYreleased;
+        }
+        break;
+    }
+    case 0xF000:
+    {
+        switch( opcode & 0x00FF )
+        {
+        case 0x0007:
+            return instruction::getDT;
+
+        case 0x0015:
+            return instruction::setDT;
+
+        case 0x0018:
+            return instruction::setST;
+
+        case 0x001E:
+            return instruction::addTOindx;
+
+        case 0x000A:
+            return instruction::getKEY;
+
+        case 0x0029:
+            return instruction::loadFONT;
+
+        case 0x0033:
+            return instruction::storeBCD;
+
+        case 0x0055:
+            return instruction::storeREGS;
+
+        case 0x0065:
+            return instruction::loadREGS;
+        }
+        break;
+    }
 
     }
     throw unknown_opcode();
