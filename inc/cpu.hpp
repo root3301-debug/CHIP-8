@@ -15,9 +15,12 @@ class CPU
     std::uint16_t PC = START;   // IP - instruction pointer
     std::uint16_t I = 0;        // data register ( address )
 
+    std::uint8_t DT; // Delay Timer
+    std::uint8_t ST; // Sound Timer
+
     std::uint16_t opcode = {};
 public:
     void fetch(RAM&);
     instruction decode();
-    void execute(instruction, display&, RAM&);
+    void execute(instruction, display&, RAM&, Stack&);
 };

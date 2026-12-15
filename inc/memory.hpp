@@ -17,7 +17,7 @@ public:
     Stack() = default;
     ~Stack() = default;
 
-    void pop_back();
+    std::uint16_t pop_back();
     reference push_back(const_reference);
 };
 

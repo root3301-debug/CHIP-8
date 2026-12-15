@@ -12,9 +12,6 @@ class chip8
     CPU cpu;
     display disp;
 
-    std::uint8_t DT; // Delay Timer
-    std::uint8_t ST; // Sound Timer
-
 public:
     chip8() = default;
     ~chip8() = default;

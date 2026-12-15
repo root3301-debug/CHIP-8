@@ -7,10 +7,12 @@ RAM::reference RAM::operator[](std::size_t i)
     return ram[i];
 }
 
-void Stack::pop_back()
+std::uint16_t Stack::pop_back()
 {
     if(SP == 0) { throw underflow_error(); }
+
     --SP;
+    return stack[ SP ];
 }
 
 Stack::reference Stack::push_back( Stack::const_reference address )

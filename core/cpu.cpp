@@ -10,7 +10,7 @@ void CPU::fetch(RAM& ram)
     PC += 2;
 }
 
-void CPU::execute(instruction instr, display& screen, RAM& ram)
+void CPU::execute(instruction instr, display& screen, RAM& ram, Stack& stack)
 {
     switch( instr )
     {
@@ -19,9 +19,237 @@ void CPU::execute(instruction instr, display& screen, RAM& ram)
         screen.clear();
         break;
     }
-
-    case instruction::ret:
+    case instruction::skipEQ:
     {
+        if( regs[ (opcode & 0xF00) >> 8 ] == ( opcode & 0x0FF ) )
+        {
+            PC += 2;
+        }
+
+        break;
+    }
+    case instruction::skipREGeq:
+    {
+
+        if( regs[ (opcode & 0x0F00) >> 8 ]  == regs[ (opcode & 0x00F0) >> 4 ] )
+        {
+            PC += 2;
+        }
+
+        break;
+    }
+    case instruction::skipREGneq:
+    {
+
+        if( regs[ (opcode & 0x0F00) >> 8 ]  != regs[ (opcode & 0x00F0) >> 4] )
+        {
+            PC += 2;
+        }
+
+        break;
+    }
+    case instruction::skipNEQ:
+    {
+        if( regs[ (opcode & 0xF00) >> 8 ] != ( opcode & 0x0FF ) )
+        {
+            PC += 2;
+        }
+
+        break;
+    }
+    case instruction::set:
+    {
+
+        regs[ (opcode & 0x0F00) >> 8 ] = regs[ (opcode & 0x00F0) >> 4 ];
+
+        break;
+    }
+    case instruction::binOR:
+    {
+        regs[ (opcode & 0x0F00) >> 8 ] |= regs[ (opcode & 0x00F0) >> 4 ];
+
+        break;
+    }
+    case instruction::binAND:
+    {
+        regs[ (opcode & 0x0F00) >> 8 ] &= regs[ (opcode & 0x00F0) >> 4 ];
+
+        break;
+    }
+    case instruction::binXOR:
+    {
+        regs[ (opcode & 0x0F00) >> 8 ] ^= regs[ (opcode & 0x00F0) >> 4 ];
+
+        break;
+    }
+    case instruction::addREG:
+    {
+        std::uint8_t reg = (opcode & 0x0F00) >> 8 ;
+        std::uint8_t value = regs[ (opcode & 0x00F0) >> 4 ];
+
+        std::uint16_t sum = regs[reg] + value;
+        regs[reg] = sum ;
+
+        if(sum > 255)
+        {
+            regs[0xF] = 1;
+        }
+        else{
+            regs[0xF] = 0;
+        }
+
+        break;
+    }
+    case instruction::sub:
+    {
+        bool flag = false;
+
+        if( ( regs[ (opcode & 0x0F00 ) >> 8 ] >= regs[ (opcode & 0x00F0 ) >> 4 ] ) )
+        {
+            flag = true;
+        }
+
+        regs[ (opcode & 0x0F00 ) >> 8 ] -= regs[ (opcode & 0x00F0 ) >> 4 ];
+
+        regs[0xF] = flag;
+
+        break;
+    }
+    case instruction::subREV:
+    {
+        bool flag = false;
+
+        if( ( regs[ (opcode & 0x0F00 ) >> 8 ] <= regs[ (opcode & 0x00F0 ) >> 4 ] ) )
+        {
+            flag = true;
+        }
+
+        regs[ (opcode & 0x0F00 ) >> 8 ] = regs[ (opcode & 0x00F0 ) >> 4 ] -
+                regs[ (opcode & 0x0F00 ) >> 8 ];
+
+        regs[0xF] = flag;
+
+        break;
+    }
+    case instruction::shiftR:
+    {
+        regs[ (opcode & 0x0F00) >> 8 ] = regs[ (opcode & 0x00F0) >> 4 ];
+        std::uint8_t carry = regs[(opcode & 0x0F00) >> 8] & 0b00000001;
+
+        regs[ (opcode & 0x0F00) >> 8 ] >>= 1;
+        carry ? regs[0xF] = 1 : regs[0xF] = 0 ;
+
+        break;
+    }
+    case instruction::shiftL:
+    {
+        regs[ (opcode & 0x0F00) >> 8 ] = regs[ (opcode & 0x00F0) >> 4 ];
+        std::uint8_t carry = regs[(opcode & 0x0F00) >> 8] & 0b10000000;
+
+        regs[ (opcode & 0x0F00) >> 8 ] <<= 1;
+        carry ? regs[0xF] = 1 : regs[0xF] = 0 ;
+
+        break;
+    }
+    case instruction::jmpOFFSET:
+    {
+        PC = ( opcode & 0x0FFF ) ;
+        PC += regs[0];
+
+        break;
+    }
+    case instruction::rand:
+    {
+        regs[ (opcode & 0x0F00 ) >> 8] = (std::rand() % 256 ) & (opcode & 0x00FF ) ;
+
+        break;
+    }
+    case instruction::skipKEYpressed: // 0xE09E
+    {
+
+
+        break;
+    }
+    case instruction::skipKEYreleased: // 0xE0A1
+    {
+
+        break;
+    }
+    case instruction::getDT:
+    {
+        regs[ (opcode & 0x0F00 ) >> 8 ] = DT;
+
+        break;
+    }
+    case instruction::setDT:
+    {
+        DT = regs[ (opcode & 0x0F00 ) >> 8 ] ;
+
+        break;
+    }
+    case instruction::setST:
+    {
+        ST = regs[ (opcode & 0x0F00 ) >> 8 ] ;
+
+        break;
+    }
+    case instruction::addTOindx:
+    {
+        I += regs[ (opcode & 0x0F00) >> 8];
+
+        break;
+    }
+    case instruction::getKEY: // FX0A
+    // it stops executing instructions and waits for key input
+    {
+
+        break;
+    }
+    case instruction::loadFONT: // FX29
+    {
+        std::uint8_t symbol = regs[ (opcode & 0x0F00 ) >> 8 ] & 0x0F ;
+
+        I = symbol * 5;
+        break;
+    }
+    case instruction::storeBCD: // FX33
+    {   
+        std::uint8_t num = regs[ (opcode & 0x0F00 ) >> 8];
+        ram[I] = num / 100 ;
+        ram[I + 1] = ( num / 10 ) % 10;
+        ram[I + 2] = num % 10;
+
+        break;
+    }
+    case instruction::storeREGS: // FX55
+    {
+        std::uint8_t i = (opcode & 0x0F00) >> 8;
+        for(std::uint8_t j = 0; j <= i ; ++j)
+        {
+            ram[I + j] = regs[j];
+        }
+
+        break;
+    }
+    case instruction::loadREGS: // FX65
+    {
+        std::uint8_t i = (opcode & 0x0F00) >> 8;
+        for(std::uint8_t j = 0; j <= i ; ++j)
+        {
+            regs[j] = ram[I + j];
+        }
+
+        break;
+    }
+    case instruction::ret: // 0x00EE
+    {
+        PC = stack.pop_back();
+        break;
+    }
+    case instruction::call: // 0x2NNN
+    {
+        stack.push_back( PC );
+        PC = (opcode & 0x0FFF);
 
         break;
     }

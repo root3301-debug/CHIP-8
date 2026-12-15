@@ -33,12 +33,12 @@ void chip8::loop()
     for(int i = 0 ; i < 1000 ; ++i)
     {
         cpu.fetch(mem.getRAM());
-        cpu.execute(cpu.decode(), disp , mem.getRAM());
+        cpu.execute(cpu.decode(), disp , mem.getRAM(), mem.getStack());
     }
     disp.print();
 }
 
-RAII::RAII(std::streampos size) : buff(new char[size]) , size(size)  {}
+RAII::RAII(std::streampos size_) : buff(new char[size_]) , size(size_)  {}
 
 RAII::~RAII() { delete[] buff; }
 
