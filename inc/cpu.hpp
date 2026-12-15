@@ -6,6 +6,7 @@
 #include "memory.hpp"
 #include "instruction.hpp"
 #include "display.hpp"
+#include "keyboard.hpp"
 
 
 class CPU
@@ -22,5 +23,5 @@ class CPU
 public:
     void fetch(RAM&);
     instruction decode();
-    void execute(instruction, display&, RAM&, Stack&);
+    void execute(instruction, display&, RAM&, Stack&, keyboard&);
 };

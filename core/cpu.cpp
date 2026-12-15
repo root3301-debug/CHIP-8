@@ -10,7 +10,7 @@ void CPU::fetch(RAM& ram)
     PC += 2;
 }
 
-void CPU::execute(instruction instr, display& screen, RAM& ram, Stack& stack)
+void CPU::execute(instruction instr, display& screen, RAM& ram, Stack& stack, Keyboard& keyboard)
 {
     switch( instr )
     {
@@ -164,14 +164,21 @@ void CPU::execute(instruction instr, display& screen, RAM& ram, Stack& stack)
 
         break;
     }
-    case instruction::skipKEYpressed: // 0xE09E
+    case instruction::skipKEYpressed: // 0xEX9E
     {
-
+        if( keyboard[ regs[( opcode & 0x0F00 ) >> 8 ] ] )
+        {
+            PC += 2;
+        }
 
         break;
     }
-    case instruction::skipKEYreleased: // 0xE0A1
+    case instruction::skipKEYreleased: // 0xEXA1
     {
+        if( !(keyboard[ regs[( opcode & 0x0F00 ) >> 8 ] ]) )
+        {
+            PC += 2;
+        }
 
         break;
     }
@@ -202,6 +209,22 @@ void CPU::execute(instruction instr, display& screen, RAM& ram, Stack& stack)
     case instruction::getKEY: // FX0A
     // it stops executing instructions and waits for key input
     {
+        bool press = false;
+        PC -= 2;
+        for(std::uint8_t i = 0 ; i < 16 ; ++i)
+        {
+           if( keyboard[i] )
+            {
+                regs[ (opcode & 0x0F00 ) >> 8] = i;
+               press = true;
+            }
+           if(press)
+            {
+                PC += 2;
+                break;
+            }
+
+        }
 
         break;
     }

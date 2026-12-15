@@ -14,6 +14,7 @@ add_executable(${PROJECT_NAME}
 	inc/errors.hpp
 	inc/display.hpp
 	inc/instruction.hpp
+	inc/keyboard.hpp
 
 	gui/window.hpp
 	core/memory.cpp
@@ -21,6 +22,7 @@ add_executable(${PROJECT_NAME}
 	core/chip8.cpp
 	core/display.cpp
 	core/errors.cpp
+	core/keyboard.cpp
 )
 target_include_directories(${PROJECT_NAME} PRIVATE
 	${CMAKE_SOURCE_DIR}/inc

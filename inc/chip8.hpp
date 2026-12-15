@@ -3,6 +3,7 @@
 #include "memory.hpp"
 #include "cpu.hpp"
 #include "display.hpp"
+#include "keyboard.hpp"
 
 #include <fstream>
 
@@ -11,6 +12,7 @@ class chip8
     memory mem;
     CPU cpu;
     display disp;
+    keyboard keys;
 
 public:
     chip8() = default;

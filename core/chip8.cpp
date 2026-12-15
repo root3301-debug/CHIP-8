@@ -33,7 +33,7 @@ void chip8::loop()
     for(int i = 0 ; i < 1000 ; ++i)
     {
         cpu.fetch(mem.getRAM());
-        cpu.execute(cpu.decode(), disp , mem.getRAM(), mem.getStack());
+        cpu.execute(cpu.decode(), disp , mem.getRAM(), mem.getStack(), keys);
     }
     disp.print();
 }
