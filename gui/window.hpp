@@ -106,13 +106,15 @@ private slots:
                                                         "C:\\" , tr("ch8 (*.ch8)")) ;
 
         if( filename.isEmpty() ) return ;
-
+        timer.stop();
+        emulator.reset();
         if( emulator.loadROM(  filename.toStdString() ) )
         {
             start->setEnabled(true);
             restart->setEnabled(true);
 
             romPath = filename.toStdString();
+            screen.update();
         }
     }
     void startEmulation()
