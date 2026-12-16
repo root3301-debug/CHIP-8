@@ -19,6 +19,8 @@ public:
 
     std::uint16_t pop_back();
     reference push_back(const_reference);
+    std::uint16_t getSP() noexcept;
+    void setSP(std::uint16_t) noexcept;
 };
 
 

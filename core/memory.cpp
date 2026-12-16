@@ -23,6 +23,8 @@ Stack::reference Stack::push_back( Stack::const_reference address )
 }
 
 Stack& memory::getStack() noexcept { return stack; }
+std::uint16_t Stack::getSP() noexcept { return SP ; }
+void Stack::setSP(std::uint16_t sp) noexcept { SP = sp; }
 
 RAM& memory::getRAM() noexcept { return ram; }
 

@@ -1,14 +1,13 @@
 #include "chip8.hpp"
+#include "window.hpp"
 
-#include <string>
-
-int main()
+int main(int argc , char* argv[])
 {
-
+    QApplication a(argc , argv);
     chip8 ch8;
-    std::string path = "C:\\Downloads\\2-ibm-logo.ch8";
 
-    if(!ch8.loadROM(path)) return 1;
+    window w(ch8);
+    w.show();
 
-    ch8.loop();
+    return a.exec();
 }

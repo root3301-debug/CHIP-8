@@ -2,6 +2,16 @@
 #include "errors.hpp"
 #include "display.hpp"
 
+std::array<std::uint8_t , 16>& CPU::getREGS() noexcept { return regs ; }
+void CPU::setI(std::uint16_t i) noexcept { I = i ;}
+void CPU::setPC(std::uint16_t pc) noexcept { PC = pc; }
+void CPU::setDT(std::uint8_t dt) noexcept { DT = dt; }
+void CPU::setST(std::uint8_t st) noexcept { ST = st; }
+void CPU::setOPCODE(std::uint16_t opc) noexcept { opcode = opc; }
+
+std::uint8_t CPU::getDT() noexcept { return DT; }
+std::uint8_t CPU::getST() noexcept { return ST; }
+
 void CPU::fetch(RAM& ram)
 {
     opcode = ram[PC] << 8;
@@ -10,7 +20,7 @@ void CPU::fetch(RAM& ram)
     PC += 2;
 }
 
-void CPU::execute(instruction instr, display& screen, RAM& ram, Stack& stack, Keyboard& keyboard)
+void CPU::execute(instruction instr, display& screen, RAM& ram, Stack& stack, keyboard& keyboard)
 {
     switch( instr )
     {
@@ -59,7 +69,6 @@ void CPU::execute(instruction instr, display& screen, RAM& ram, Stack& stack, Ke
     }
     case instruction::set:
     {
-
         regs[ (opcode & 0x0F00) >> 8 ] = regs[ (opcode & 0x00F0) >> 4 ];
 
         break;

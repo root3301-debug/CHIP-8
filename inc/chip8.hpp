@@ -19,7 +19,15 @@ public:
     ~chip8() = default;
 
     bool loadROM(std::string const&);
-    void loop();
+    void loop(std::size_t);
+    void reset() noexcept;
+
+    display& getDisp() noexcept;
+    memory& getMem() noexcept;
+    keyboard& getKeyboard() noexcept;
+    CPU& getCPU() noexcept;
+
+    void updateTimers() noexcept;
 };
 
 class RAII

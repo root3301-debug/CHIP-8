@@ -20,5 +20,5 @@ public:
     std::array<std::array<pixel , 64> , 32>& getDisp() noexcept;
 
     void clear() noexcept;
-    void print();
+    void print(); // could be usefull for debug
 };

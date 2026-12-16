@@ -4,7 +4,6 @@ bool chip8::loadROM(std::string const& path)
 {
 
     std::ifstream file(path, std::ios::binary | std::ios::ate );
-    // need to check is it ROM file
 
     if(!file.is_open()) return false;
 
@@ -28,16 +27,49 @@ bool chip8::loadROM(std::string const& path)
     return true;
 }
 
-void chip8::loop()
+void chip8::loop(std::size_t cycles)
 {
-    for(int i = 0 ; i < 1000 ; ++i)
+    for(std::size_t i = 0 ; i < cycles ; ++i)
     {
         cpu.fetch(mem.getRAM());
         cpu.execute(cpu.decode(), disp , mem.getRAM(), mem.getStack(), keys);
     }
-    disp.print();
+    // disp.print();
+}
+display& chip8::getDisp() noexcept { return disp; }
+memory& chip8::getMem() noexcept { return mem; }
+CPU& chip8::getCPU() noexcept { return cpu ; }
+keyboard& chip8::getKeyboard() noexcept { return keys; }
+
+void chip8::updateTimers() noexcept
+{
+    if( cpu.getDT() > 0 )
+    {
+        cpu.setDT( cpu.getDT() - 1);
+    }
+    if( cpu.getST() > 0 )
+    {
+        cpu.setST( cpu.getST() - 1);
+    }
 }
 
+void chip8::reset() noexcept
+{
+    cpu.getREGS() = {};
+    cpu.setI(0);
+    cpu.setPC( START );
+    cpu.setDT(0);
+    cpu.setST(0);
+    cpu.setOPCODE(0);
+
+    mem.getStack() = {};
+    mem.getStack().setSP(0);
+    mem.getRAM() = {};
+
+    keys = {};
+
+    disp.clear();
+}
 RAII::RAII(std::streampos size_) : buff(new char[size_]) , size(size_)  {}
 
 RAII::~RAII() { delete[] buff; }

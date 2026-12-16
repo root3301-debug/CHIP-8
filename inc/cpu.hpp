@@ -24,4 +24,15 @@ public:
     void fetch(RAM&);
     instruction decode();
     void execute(instruction, display&, RAM&, Stack&, keyboard&);
+
+    std::array<std::uint8_t , 16>& getREGS() noexcept;
+
+    void setPC(std::uint16_t) noexcept;
+    void setI(std::uint16_t) noexcept;
+    void setDT(std::uint8_t) noexcept;
+    void setST(std::uint8_t) noexcept;
+    void setOPCODE(std::uint16_t) noexcept;
+
+    std::uint8_t getDT() noexcept;
+    std::uint8_t getST() noexcept;
 };
