@@ -1,5 +1,7 @@
 #pragma once
 
+#include "interface.hpp"
+
 // 1 2 3 4
 // Q W E R
 // A S D F
@@ -8,7 +10,7 @@
 
 #include <array>
 
-class keyboard
+class keyboard : public device
 {
     std::array<bool , 16> keys =
     {
@@ -17,4 +19,9 @@ class keyboard
 public:
     bool operator[](std::size_t i) const noexcept;
     void setKey(std::size_t , bool) noexcept;
+
+    void reset() noexcept override;
+
+    bool operator==(const keyboard&) const noexcept;
+    bool operator!=(const keyboard&) const noexcept;
 };

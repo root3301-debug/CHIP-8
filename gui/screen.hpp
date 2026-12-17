@@ -27,6 +27,7 @@ public:
                 if( screen.getDisp()[y][x].check() )
                 {
                     p.fillRect(x * 15 , y * 15 , 15 , 15 , Qt::white);
+
                 }
             }
         }

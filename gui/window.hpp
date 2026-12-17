@@ -7,6 +7,7 @@
 #include <QTimer>
 #include <QFileDialog>
 #include <QKeyEvent>
+#include <QMainWindow>
 
 #include "screen.hpp"
 #include "chip8.hpp"
@@ -103,11 +104,13 @@ private slots:
     void loadROM()
     {
         QString filename = QFileDialog::getOpenFileName(this, tr("Open File") ,
-                                                        "C:\\" , tr("ch8 (*.ch8)")) ;
+                                                        "C:\\Users\\Sasha\\Desktop\\project\\CHIP-8\\tests" ,
+                                                        tr("ch8 (*.ch8)")) ;
 
         if( filename.isEmpty() ) return ;
         timer.stop();
         emulator.reset();
+
         if( emulator.loadROM(  filename.toStdString() ) )
         {
             start->setEnabled(true);
@@ -137,7 +140,6 @@ private slots:
         emulator.loop(10);
         emulator.updateTimers();
         screen.update();
-
     }
 
 public:
@@ -201,4 +203,42 @@ public:
         handleKey( event->key() , false);
     }
 
+};
+
+#include <QDateTime>
+#include <QLineEdit>
+#include <QInputDialog>
+#include <fstream>
+
+class application : public QApplication
+{
+    QString userLogin = "root";
+    QDateTime start ;
+    QDateTime finish ;
+
+    QString login;
+public:
+    ~application() override
+    {
+        finish = QDateTime::currentDateTime();
+
+        std::ofstream file("log.txt" , std::ios::app );
+
+        if(!file.is_open()) return;
+
+        file << "LOGIN:" ;
+        file << userLogin.toStdString() << '\n';
+        file << "START TIME:";
+        file << start.toString("dd.MM.yyyy HH:mm:ss").toStdString() << '\n';
+        file << "FINISH TIME:";
+        file << finish.toString("dd.MM.yyyy HH:mm:ss").toStdString() << '\n';
+    }
+    application(int& argc , char* argv[]) : QApplication(argc , argv) , start(QDateTime::currentDateTime())
+    {
+        bool ok = false;
+
+        login = QInputDialog::getText(nullptr, "Authorization" , "Enter your login:" , QLineEdit::Normal, "" , &ok);
+
+    }
+    std::string getLogin() const noexcept { return login.toStdString(); } // just to check
 };

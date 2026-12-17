@@ -4,10 +4,11 @@
 #include "cpu.hpp"
 #include "display.hpp"
 #include "keyboard.hpp"
+#include "interface.hpp"
 
 #include <fstream>
 
-class chip8
+class chip8 : public device
 {
     memory mem;
     CPU cpu;
@@ -20,7 +21,7 @@ public:
 
     bool loadROM(std::string const&);
     void loop(std::size_t);
-    void reset() noexcept;
+    void reset() noexcept override;
 
     display& getDisp() noexcept;
     memory& getMem() noexcept;
@@ -28,6 +29,11 @@ public:
     CPU& getCPU() noexcept;
 
     void updateTimers() noexcept;
+
+    bool operator==(const chip8&) const noexcept;
+    bool operator!=(const chip8&) const noexcept;
+    friend std::ostream& operator<<(std::ostream& os , const chip8& emu);
+
 };
 
 class RAII
@@ -44,4 +50,10 @@ public:
 
     char* getBuff() noexcept;
     char& operator[](std::streampos);
+
+    bool operator==(const RAII&) const noexcept;
+    bool operator!=(const RAII&) const noexcept;
+    friend std::ostream& operator<<(std::ostream& os , const RAII& ptr);
+
 };
+

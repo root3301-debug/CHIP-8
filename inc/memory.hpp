@@ -1,11 +1,13 @@
 #pragma once
 
+#include "interface.hpp"
+
 #include <array>
 #include <cstdint>
 
 #define START 0X200
 
-class Stack
+class Stack : public device
 {
     using reference = std::uint16_t&;
     using const_reference = const std::uint16_t&;
@@ -21,10 +23,15 @@ public:
     reference push_back(const_reference);
     std::uint16_t getSP() noexcept;
     void setSP(std::uint16_t) noexcept;
+
+    bool operator==(const Stack&) const noexcept;
+    bool operator!=(const Stack&) const noexcept;
+
+    void reset() noexcept override;
 };
 
 
-class RAM
+class RAM : public device
 {
     using reference = std::uint8_t& ;
 
@@ -52,9 +59,14 @@ public:
 
     RAM() = default;
     ~RAM() = default;
+
+    bool operator==(const RAM&) const noexcept;
+    bool operator!=(const RAM&) const noexcept;
+
+    void reset() noexcept override;
 };
 
-class memory
+class memory : public device
 {
     RAM ram ;
     Stack stack;
@@ -62,7 +74,12 @@ public:
     memory() = default;
     ~memory() = default;
 
-    RAM& getRAM() noexcept;
+    RAM& getRAM()noexcept;
     Stack& getStack() noexcept;
+
+    bool operator==(const memory&) const noexcept;
+    bool operator!=(const memory&) const noexcept;
+
+    void reset() noexcept override;
 };
 

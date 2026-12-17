@@ -2,6 +2,7 @@
 #include "errors.hpp"
 #include "display.hpp"
 
+const std::array<std::uint8_t , 16>& CPU::getREGS() const noexcept { return regs ; }
 std::array<std::uint8_t , 16>& CPU::getREGS() noexcept { return regs ; }
 void CPU::setI(std::uint16_t i) noexcept { I = i ;}
 void CPU::setPC(std::uint16_t pc) noexcept { PC = pc; }
@@ -9,8 +10,24 @@ void CPU::setDT(std::uint8_t dt) noexcept { DT = dt; }
 void CPU::setST(std::uint8_t st) noexcept { ST = st; }
 void CPU::setOPCODE(std::uint16_t opc) noexcept { opcode = opc; }
 
-std::uint8_t CPU::getDT() noexcept { return DT; }
-std::uint8_t CPU::getST() noexcept { return ST; }
+void CPU::reset() noexcept
+{
+    regs = {};
+    PC = START;
+    I = 0; DT = 0 ; ST = 0; opcode = {};
+}
+
+const std::uint16_t CPU::getPC() const noexcept { return PC; }
+const std::uint16_t CPU::getI() const noexcept { return I; }
+
+bool CPU::operator==(const CPU&) const noexcept { return true; }
+bool CPU::operator!=(const CPU&) const noexcept { return false; }
+std::uint8_t& CPU::operator[](std::size_t i) noexcept { return regs[i]; }
+
+std::size_t CPU::getSize() const noexcept { return 16; }
+
+const std::uint8_t CPU::getDT() const noexcept { return DT; }
+const std::uint8_t CPU::getST() const noexcept { return ST; }
 
 void CPU::fetch(RAM& ram)
 {
@@ -483,4 +500,19 @@ instruction CPU::decode()
 
     }
     throw unknown_opcode();
+}
+
+#include <iostream>
+std::ostream& operator<<(std::ostream& os , const CPU& cpu)
+{
+    os << "INFO ABOUT CPU :" << "DT: " << cpu.getDT() << "," << "ST: " << cpu.getST() ;
+
+    os << "\n" << "INFO ABOUT CPU.regs: \n";
+    for(std::size_t i = 0 ; i < cpu.getSize() ; ++i)
+    {
+        os << "V" << std::hex << i << " is " << cpu.getREGS()[i] ;
+    }
+    os << "PC: " << cpu.getPC() << ", " << "I: " << cpu.getI() ;
+
+    return os;
 }

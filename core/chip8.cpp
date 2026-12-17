@@ -41,6 +41,15 @@ memory& chip8::getMem() noexcept { return mem; }
 CPU& chip8::getCPU() noexcept { return cpu ; }
 keyboard& chip8::getKeyboard() noexcept { return keys; }
 
+bool chip8::operator==(const chip8& other) const noexcept
+{
+    return mem == other.mem;
+}
+bool chip8::operator!=(const chip8& other) const noexcept
+{
+    return !(*this == other);
+}
+
 void chip8::updateTimers() noexcept
 {
     if( cpu.getDT() > 0 )
@@ -82,4 +91,40 @@ char& RAII::operator[](std::streampos i)
         return buff[i];
     }
     throw std::out_of_range("char& operator[] i >= size");
+}
+
+bool RAII::operator==(const RAII& other) const noexcept
+{
+    return ( (size == other.size) && (buff == other.buff));
+}
+bool RAII::operator!=(const RAII& other) const noexcept
+{
+    return !(*this == other);
+}
+
+std::ostream& operator<<(std::ostream& os , const RAII& ptr)
+{
+    if(ptr.buff != nullptr && ptr.size > 0)
+    {
+        os << "Address : " << ptr.buff << " and its size: " << static_cast<std::size_t>(ptr.size);
+    }
+    return os;
+}
+std::ostream& operator<<(std::ostream& os , const chip8& emu)
+{
+    os << "CHIP-8 " << "\n";
+    os << "INFO ABOUT CPU :\n" << "DT: " << emu.cpu.getDT() << "," << "ST: " << emu.cpu.getST() ;
+    std::array<std::uint8_t, 16> reg = emu.cpu.getREGS();
+
+    os << "\n" << "INFO ABOUT CPU.regs: \n";
+    for(std::size_t i = 0 ; i < emu.cpu.getSize() ; ++i)
+    {
+        os << "V" << std::hex << i << " is " << emu.cpu.getREGS()[i] ;
+    }
+    os << "PC: " << emu.cpu.getPC() << ", " << "I: " << emu.cpu.getI() ;
+
+    os << "\n" << "INFO ABOUT screen: \n";
+    emu.disp.print(os);
+
+    return os;
 }

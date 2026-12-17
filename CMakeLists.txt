@@ -19,6 +19,7 @@ add_executable(${PROJECT_NAME}
 	inc/display.hpp
 	inc/instruction.hpp
 	inc/keyboard.hpp
+	inc/interface.hpp
 
 	gui/screen.hpp
 	gui/window.hpp
@@ -51,3 +52,24 @@ install(TARGETS ${PROJECT_NAME}
 if(QT_VERSION_MAJOR EQUAL 6)
     qt_finalize_executable(${PROJECT_NAME})
 endif()
+
+if(WIN32)
+    get_target_property(QMAKE_PATH Qt6::qmake IMPORTED_LOCATION)
+
+    get_filename_component(QT_BIN_DIR "${QMAKE_PATH}" DIRECTORY)
+
+    find_program(WINDEPLOYQT
+        NAMES windeployqt
+        HINTS "${QT_BIN_DIR}"
+        NO_DEFAULT_PATH
+        REQUIRED
+    )
+
+    add_custom_command(TARGET ${PROJECT_NAME} POST_BUILD
+        COMMAND "${WINDEPLOYQT}"
+            --no-translations
+            "$<TARGET_FILE:${PROJECT_NAME}>"
+        VERBATIM
+    )
+endif()
+
